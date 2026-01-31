@@ -1,0 +1,19 @@
+ccxt>=4.0
+pandas
+numpy
+torch>=2.0.0
+lightgbm
+xgboost
+scikit-learn
+scipy
+tqdm
+python-dotenv
+yfinance>=0.2.66
+websockets==15.0.1
+ta  # Technical analysis library
+alpaca-py>=0.43.0
+joblib
+stable-baselines3>=2.0.0
+gymnasium>=0.29.0
+rich
+schedule  # Automated retraining scheduler

@@ -1,0 +1,39 @@
+# Environment and credentials
+.env
+.env.*
+!.env.template
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+
+# Logs and data
+logs/
+*.log
+data/
+*.csv
+*.parquet
+
+# Models (large files)
+models/
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.pth
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

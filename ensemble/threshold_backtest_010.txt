@@ -1,0 +1,82 @@
+[DEVICE] Using cuda
+[GPU] NVIDIA GeForce RTX 3060 Ti
+[GPU Memory] 8.59 GB
+================================================================================
+THRESHOLD-FILTERED ENSEMBLE BACKTEST
+================================================================================
+
+[1/5] Loading data...
+Loaded 347,874 bars
+
+[2/5] Creating features...
+Features: 347,841 bars
+
+[3/5] Calculating ATR and ADX...
+Test data: 5,000 bars
+Date: 2025-11-05 09:54:00 to 2025-11-08 21:18:00
+
+[4/5] Loading ensemble...
+[LOADING] Momentum LSTM...
+[LOADING] Volatility LSTM...
+[LOADING] TFT Transformer...
+[LOADING] LightGBM...
+[LOADING] XGBoost...
+[SUCCESS] All 5 models loaded (tree-heavy weighting)!
+
+[ENSEMBLE] Loaded on cuda
+[WEIGHTS] {'momentum_lstm': 0.1, 'volatility_lstm': 0.05, 'tft': 0.1, 'lightgbm': 0.375, 'xgboost': 0.375}
+
+[5/5] Running threshold-filtered backtest...
+================================================================================
+Warmup complete. Processing 4,925 bars with quality filtering...
+
+[2025-11-06 19:15:00] Progress: 39.1% | Equity: $95,761.45 | Trades: 21 | Filtered: 2.0%
+[2025-11-08 04:37:00] Progress: 79.7% | Equity: $98,521.56 | Trades: 53 | Filtered: 2.0%
+
+Complete! Processed 4,925 bars
+
+================================================================================
+THRESHOLD-FILTERED RESULTS
+================================================================================
+
+[SIGNAL FILTERING]
+  Total Signals:     2263
+  Signals Filtered:  85 (3.8%)
+  Trades Taken:      58 (2.6%)
+
+[CAPITAL]
+  Initial:  $100,000.00
+  Final:    $98,574.66
+  P&L:      $-1,425.34
+  Return:   -1.43%
+
+[TRADES]
+  Total:    58
+  Winning:  22 (37.9%)
+  Losing:   36
+  Avg Win:  $468.30
+  Avg Loss: $-325.78
+
+[PERFORMANCE]
+  Profit Factor: 0.88
+  Avg Signal Strength: 0.1890
+  Avg Threshold: 0.1014
+Traceback (most recent call last):
+  File "C:\Development\alpaca\ensemble\threshold_backtest.py", line 266, in <module>
+    trades_df.to_csv('ensemble/threshold_backtest_trades.csv', index=False)
+  File "C:\Users\benja\AppData\Roaming\Python\Python311\site-packages\pandas\util\_decorators.py", line 333, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\benja\AppData\Roaming\Python\Python311\site-packages\pandas\core\generic.py", line 3964, in to_csv
+    return DataFrameRenderer(formatter).to_csv(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\benja\AppData\Roaming\Python\Python311\site-packages\pandas\io\formats\format.py", line 1014, in to_csv
+    csv_formatter.save()
+  File "C:\Users\benja\AppData\Roaming\Python\Python311\site-packages\pandas\io\formats\csvs.py", line 251, in save
+    with get_handle(
+         ^^^^^^^^^^^
+  File "C:\Users\benja\AppData\Roaming\Python\Python311\site-packages\pandas\io\common.py", line 749, in get_handle
+    check_parent_directory(str(handle))
+  File "C:\Users\benja\AppData\Roaming\Python\Python311\site-packages\pandas\io\common.py", line 616, in check_parent_directory
+    raise OSError(rf"Cannot save file into a non-existent directory: '{parent}'")
+OSError: Cannot save file into a non-existent directory: 'ensemble'
